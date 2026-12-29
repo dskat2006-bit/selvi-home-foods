@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; Developer Login | செல்வி ஹோம் ஃபுட்ஸ் &amp; ஸ்நாக்ஸ்</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">🍲</div>
+        <div class="brand-text">
+          <div class="brand-title tamil">செல்வி ஹோம் ஃபுட்ஸ் &amp; ஸ்நாக்ஸ்</div>
+          <div class="brand-sub">Admin &amp; Developer Portal</div>
+        </div>
+      </a>
+      <a href="/" class="btn btn-secondary btn-sm">← Back to Website</a>
+    </div>
+  </header>
+
+  <main style="flex:1;display:grid;place-items:center;padding:40px 20px;">
+    <div class="form-card" style="width:100%;max-width:440px;padding:30px;box-shadow:var(--shadow-md);">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:2.2rem;margin-bottom:6px;">🔐</div>
+        <h1 id="auth-heading" style="font-size:1.5rem;margin-bottom:4px;">Admin / Developer Login</h1>
+        <p id="auth-sub" class="tamil" style="font-size:0.88rem;color:var(--text-secondary);">
+          விலைச்சீட்டு மற்றும் மெனு மாற்றங்களுக்கு உங்கள் Username &amp; Password உள்ளிடவும்
+        </p>
+      </div>
+
+      <form id="admin-login-form">
+        <div class="form-group" id="fullname-group" style="display:none;">
+          <label for="admin-fullname">Your Name (Optional)</label>
+          <input id="admin-fullname" type="text" placeholder="e.g. Selvi" />
+        </div>
+        <div class="form-group">
+          <label for="admin-username">Username</label>
+          <input id="admin-username" type="text" required autocomplete="username" placeholder="Enter your username" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <div id="login-error" style="display:none;color:var(--danger);font-size:0.85rem;font-weight:600;margin-bottom:12px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="admin-login-btn">
+          Login to Kitchen Admin
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    let isFirstTimeSetup = false;
+
+    async function checkSetupStatus() {
+      try {
+        const res = await fetch('/api/session/setup-status');
+        const data = await res.json();
+        isFirstTimeSetup = Boolean(data.needsAdminSetup);
+        if (isFirstTimeSetup) {
+          document.getElementById('auth-heading').textContent = 'First-Time Admin Setup';
+          document.getElementById('auth-sub').textContent =
+            'முதல் முறையாக உங்கள் அட்மின் Username & Password-ஐ உருவாக்கவும் (Create your Admin Username & Password).';
+          document.getElementById('fullname-group').style.display = 'block';
+          document.getElementById('admin-password').setAttribute('autocomplete', 'new-password');
+          document.getElementById('admin-login-btn').textContent = 'Create Admin & Continue';
+        }
+      } catch (err) {
+        console.error('Setup status check failed:', err);
+      }
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.style.display = 'none';
+
+      const username = document.getElementById('admin-username').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const full_name = document.getElementById('admin-fullname').value.trim() || 'Selvi (Owner / Admin)';
+
+      const endpoint = isFirstTimeSetup ? '/api/session/setup-admin' : '/api/session/signin';
+      const payload = isFirstTimeSetup
+        ? { username, password, full_name }
+        : { username, password, expectedRole: 'admin' };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Authentication failed';
+          errEl.style.display = 'block';
+          return;
+        }
+        window.location.href = '/admin';
+      } catch (err) {
+        errEl.textContent = 'Network error. Please try again.';
+        errEl.style.display = 'block';
+      }
+    });
+
+    checkSetupStatus();
+  </script>
+</body>
+</html>

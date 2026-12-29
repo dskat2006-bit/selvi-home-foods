@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>செல்வி ஹோம் ஃபுட்ஸ் &amp; ஸ்நாக்ஸ் | Selvi Home Foods &amp; Snacks</title>
+  <meta name="description" content="Authentic homemade South Indian snacks, morning sundal & vadai, afternoon murukku, evening bajji varieties, and night chapathi & paniyaram prepared fresh daily at home by Selvi Home Foods." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo">
+        <div class="brand-mark">🍲</div>
+        <div class="brand-text">
+          <div class="brand-title tamil" data-i18n="brandTitle">செல்வி ஹோம் ஃபுட்ஸ் &amp; ஸ்நாக்ஸ்</div>
+          <div class="brand-sub" data-i18n="brandSub">Selvi Home Foods &amp; Snacks • Pure Homemade</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#timings">Timings</a>
+        <a href="#menu">Menu &amp; Rates</a>
+        <a href="#kitchen-info">Kitchen Info</a>
+        <a href="#reviews">Reviews</a>
+        <a href="/admin" id="admin-nav-link">Kitchen Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle-btn" class="lang-toggle" type="button" title="Switch Language">
+          தமிழ் / EN
+        </button>
+        <button id="cust-notif-btn" class="lang-toggle" type="button" style="display:none;position:relative;" title="Kitchen Updates">
+          🔔 <span class="cart-badge" id="notif-count" style="background:var(--terracotta);color:#fff;margin-left:2px;">0</span>
+        </button>
+        <button id="cust-auth-btn" class="btn btn-primary btn-sm" type="button">
+          Customer Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">🌿 100% வீட்டுத் தயாரிப்பு • Fresh Daily Home Kitchen</div>
+          <h1>
+            <span class="hero-tamil-title">செல்வி ஹோம் ஃபுட்ஸ் அண்ட் ஸ்நாக்ஸ்</span>
+            <span>Warm, Crispy Homemade Foods &amp; Snacks — Fresh From Our Home.</span>
+          </h1>
+          <p class="hero-desc">
+            காலை அவுல் சுண்டல், மெதுவடை முதல் இரவு சப்பாத்தி, பணியாரம் வரை — சுத்தமான எண்ணெய், தரமான பொருட்கள் மற்றும் அசல் வீட்டுச் சுவையுடன்.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary" id="hero-menu-btn">உணவு பட்டியல் &amp; விலை · View Menu</a>
+            <a href="#kitchen-info" class="btn btn-secondary" id="hero-info-btn">வீட்டு விவரம் · Kitchen Details</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong>4 Daily Slots</strong>
+              <span>Morning to Night 9 PM</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Zero Preservatives</strong>
+              <span>Clean oil &amp; fresh batter</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Home Pickup</strong>
+              <span>Freshly packed at home</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img src="/images/hero.jpg" alt="Selvi Home Foods and Snacks Banana Leaf Platter" />
+          </div>
+          <div class="hero-floating-card">
+            <span class="dot"></span>
+            <div>
+              <strong style="display:block;font-size:0.9rem;">Home Kitchen Open</strong>
+              <span style="font-size:0.78rem;color:var(--text-secondary);">7:00 AM – 9:00 PM • Fresh Batches</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time Slots Schedule -->
+    <section id="timings" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">நேர வாரியான உணவு · Daily Freshness Schedule</div>
+            <h2 class="section-title">Choose Your Meal Slot</h2>
+          </div>
+          <button id="show-all-slots-btn" class="btn btn-secondary btn-sm" type="button">Show All Slots</button>
+        </div>
+
+        <div id="slots-grid" class="slots-grid"></div>
+      </div>
+    </section>
+
+    <!-- Menu & Rate Card Section -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">உணவு பட்டியல் &amp; விலை · Today's Menu &amp; Rate Card</div>
+            <h2 class="section-title">Freshly Prepared Homemade Dishes</h2>
+          </div>
+        </div>
+
+        <div class="menu-toolbar">
+          <div id="filter-pills" class="filter-pills"></div>
+          <div class="search-box">
+            <input type="search" id="menu-search" placeholder="Search vadai, bajji, முறுக்கு..." aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <div id="menu-grid" class="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- Home Kitchen Details Section -->
+    <section id="kitchen-info" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">வீட்டு சமையலறை விவரங்கள் · Home Kitchen Details</div>
+            <h2 class="section-title">Visit or Contact Selvi Home Kitchen</h2>
+          </div>
+        </div>
+
+        <div class="tracker-card" id="kitchen-info-card">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--terracotta);text-transform:uppercase;margin-bottom:4px;">📞 Phone / Enquiry</div>
+              <div id="info-phone" style="font-size:1.2rem;font-weight:800;color:var(--text-primary);">-</div>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">Call or visit directly during kitchen hours.</p>
+            </div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--terracotta);text-transform:uppercase;margin-bottom:4px;">🏠 Home Kitchen</div>
+              <div id="info-address-ta" class="tamil" style="font-size:0.96rem;font-weight:700;color:var(--text-primary);">-</div>
+              <div id="info-address-en" style="font-size:0.86rem;color:var(--text-secondary);margin-top:3px;">-</div>
+            </div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--terracotta);text-transform:uppercase;margin-bottom:4px;">⏰ Freshness &amp; Pickup Note</div>
+              <div id="info-note-ta" class="tamil" style="font-size:0.9rem;color:var(--text-primary);">-</div>
+              <div id="info-note-en" style="font-size:0.84rem;color:var(--text-secondary);margin-top:3px;">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">வாடிக்கையாளர் கருத்துகள் · Community Love</div>
+            <h2 class="section-title">What Our Neighbours Say</h2>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <div id="reviews-list" class="reviews-grid"></div>
+
+          <form id="review-form" class="form-card">
+            <h3 style="margin-bottom:12px;">Share Your Experience</h3>
+            <div class="form-group">
+              <label for="rev-name">Your Name</label>
+              <input id="rev-name" type="text" required placeholder="e.g. Priya Karthik" />
+            </div>
+            <div class="form-group">
+              <label for="rev-rating">Rating</label>
+              <select id="rev-rating">
+                <option value="5">★★★★★ (5/5) Excellent</option>
+                <option value="4">★★★★☆ (4/5) Very Good</option>
+                <option value="3">★★★☆☆ (3/5) Good</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rev-fav">Favorite Item</label>
+              <input id="rev-fav" type="text" placeholder="e.g. மெதுவடை / Vazhakkai Bajji" />
+            </div>
+            <div class="form-group">
+              <label for="rev-comment">Your Review</label>
+              <textarea id="rev-comment" rows="3" required placeholder="Tell us how you liked the food..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-green" style="width:100%;" id="submit-review-btn">Post Review</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Customer Notifications Drawer -->
+  <div id="notif-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="notif-drawer-title">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h2 id="notif-drawer-title" style="font-size:1.2rem;">🔔 கிச்சன் செய்திகள் · Kitchen Updates</h2>
+        <button id="close-notif-btn" class="btn btn-secondary btn-sm" type="button">✕ Close</button>
+      </div>
+      <div class="drawer-body" id="notif-list"></div>
+    </div>
+  </div>
+
+  <!-- Customer Login / Register Modal -->
+  <div id="auth-backdrop" class="drawer-backdrop" style="justify-content:center;align-items:center;padding:20px;" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="form-card" style="width:100%;max-width:420px;box-shadow:var(--shadow-lg);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="auth-modal-title" style="font-size:1.3rem;">Customer Login</h2>
+        <button id="close-auth-btn" class="btn btn-secondary btn-sm" type="button">✕</button>
+      </div>
+      <p class="tamil" style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">
+        லாகின் செய்தால் காலை, மாலை மற்றும் இரவு மெனு &amp; விலை அப்டேட்கள் உங்களுக்கு உடனுக்குடன் மெசேஜ் ஆக வரும்!
+      </p>
+
+      <div class="filter-pills" style="margin-bottom:14px;">
+        <button type="button" class="pill active" id="tab-login">Login</button>
+        <button type="button" class="pill" id="tab-register">New Customer</button>
+      </div>
+
+      <form id="cust-login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" required placeholder="e.g. priya" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="Enter password" />
+        </div>
+        <div id="cust-auth-error" style="display:none;color:var(--danger);font-size:0.84rem;font-weight:600;margin-bottom:10px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="cust-login-submit">Login</button>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--text-muted);">
+          Demo customer: <code>priya</code> / <code>Priya@123</code>
+        </div>
+      </form>
+
+      <form id="cust-register-form" style="display:none;">
+        <div class="form-group">
+          <label for="reg-fullname">Full Name *</label>
+          <input id="reg-fullname" type="text" required placeholder="e.g. Karthik Raja" />
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Phone Number</label>
+          <input id="reg-phone" type="tel" placeholder="10-digit mobile" />
+        </div>
+        <div class="form-group">
+          <label for="reg-username">Username *</label>
+          <input id="reg-username" type="text" required placeholder="Choose a username" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password *</label>
+          <input id="reg-password" type="password" required placeholder="Min 4 characters" />
+        </div>
+        <div id="cust-reg-error" style="display:none;color:var(--danger);font-size:0.84rem;font-weight:600;margin-bottom:10px;"></div>
+        <button type="submit" class="btn btn-green" style="width:100%;" id="cust-reg-submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="tamil">செல்வி ஹோம் ஃபுட்ஸ் அண்ட் ஸ்நாக்ஸ்</h3>
+        <p>Authentic homemade Tamil Nadu snacks &amp; tiffin prepared fresh in small batches at home.</p>
+      </div>
+      <div>
+        <h3>Daily Kitchen Timings</h3>
+        <ul>
+          <li>🌅 Morning: 7:00 AM – 10:30 AM</li>
+          <li>☀️ Afternoon: 12:30 PM – 3:30 PM</li>
+          <li>🌆 Evening: 4:00 PM – 7:00 PM</li>
+          <li>🌙 Night: 7:30 PM – 9:00 PM</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#menu">Menu &amp; Rates</a></li>
+          <li><a href="#kitchen-info">Home Kitchen Details</a></li>
+          <li><a href="/admin">Selvi Kitchen Admin Portal →</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

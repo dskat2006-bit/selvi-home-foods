@@ -1,0 +1,14 @@
+{
+  "name": "selvi-home-foods",
+  "version": "1.0.0",
+  "description": "Selvi Home Foods & Snacks - Full-stack homemade South Indian snacks ordering website & kitchen management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
