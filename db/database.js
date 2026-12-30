@@ -3,7 +3,9 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DB_PATH = path.join(__dirname, 'selvi_foods.db');
+const DB_DIR = process.env.DB_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || __dirname;
+fs.mkdirSync(DB_DIR, { recursive: true });
+const DB_PATH = path.join(DB_DIR, 'selvi_foods.db');
 const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
 
 const db = new DatabaseSync(DB_PATH);
